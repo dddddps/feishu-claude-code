@@ -1,0 +1,29 @@
+# systemd 服务模板。把 <USER> 和路径替换成你的实际值后：
+#   sudo cp feishu-claude-bot.service.example /etc/systemd/system/feishu-claude-bot.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now feishu-claude-bot
+[Unit]
+Description=Feishu <-> Claude Code Agent bot (long-connection)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<USER>
+WorkingDirectory=/home/<USER>/feishu-claude-code
+ExecStart=/home/<USER>/feishu-claude-code/venv/bin/python3 /home/<USER>/feishu-claude-code/bot.py
+Restart=always
+RestartSec=5
+
+# HOME 与 PATH 必须正确，否则找不到 ~/.claude 配置或 claude CLI
+Environment=HOME=/home/<USER>
+Environment=PATH=/home/<USER>/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+# 认证相关环境变量也可写在这里（与 config.json 的 env 二选一即可）。
+# Vertex 例子：
+# Environment=CLAUDE_CODE_USE_VERTEX=1
+# Environment=ANTHROPIC_VERTEX_PROJECT_ID=your-gcp-project
+# Environment=CLOUD_ML_REGION=global
+
+[Install]
+WantedBy=multi-user.target

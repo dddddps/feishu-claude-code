@@ -1,0 +1,13 @@
+# 凭证 / 本地配置
+config.json
+.env
+
+# 下载的图片/文件
+media/
+
+# 运行时
+*.log
+__pycache__/
+*.pyc
+venv/
+.venv/
